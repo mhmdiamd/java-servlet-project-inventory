@@ -26,18 +26,18 @@ Anda dapat menggunakan skrip berikut dengan [Mermaid.js](https://mermaid.js.org/
 
 ### Diagram Use Case
 ```mermaid
-usecaseDiagram
-    actor "Admin Sistem" as Admin
+graph TD
+    Admin["👤 Admin Sistem"]
 
-    package "Sistem Manajemen Inventaris" {
-        usecase "Login" as UC1
-        usecase "Lihat Dashboard" as UC2
-        usecase "Kelola Barang" as UC3
-        usecase "Kelola Kategori" as UC4
-        usecase "Hasilkan Laporan" as UC5
-        usecase "Cari Barang" as UC6
-        usecase "Logout" as UC7
-    }
+    subgraph "Sistem Manajemen Inventaris"
+        UC1("Login")
+        UC2("Lihat Dashboard")
+        UC3("Kelola Barang")
+        UC4("Kelola Kategori")
+        UC5("Hasilkan Laporan")
+        UC6("Cari Barang")
+        UC7("Logout")
+    end
 
     Admin --> UC1
     Admin --> UC2
@@ -47,7 +47,7 @@ usecaseDiagram
     Admin --> UC6
     Admin --> UC7
 
-    UC3 ..> UC6 : <<include>>
+    UC3 -.->|include| UC6
 ```
 
 ### Diagram Class

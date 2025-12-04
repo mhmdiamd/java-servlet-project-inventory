@@ -1,96 +1,100 @@
-# Inventory Management System
+# Sistem Manajemen Inventaris
 
-A simple web-based inventory management application By Muhamad Ilham Darmawan
+Aplikasi manajemen inventaris berbasis web sederhana.
 
-## Features
+**Tugas Kuliah Semester 6 Mata Kuliah Pemrograman 2**  
+**Oleh: Muhamad Ilham Darmawan**  
+**NIM: 221011401327**
 
-### 🔐 Authentication & Session Management
-- Secure login system using HTML forms with POST method
-- Session-based authentication using HttpSession API
-- Session timeout configuration (30 minutes)
-- Protected routes with authentication filter
-- Logout functionality
+## Fitur
 
-### 📦 Inventory Management (CRUD Operations)
-- **Create**: Add new inventory items with validation
-- **Read**: View all items in a responsive table
-- **Update**: Edit existing item details
-- **Delete**: Remove items with confirmation
-- Input validation for all fields
-- Error handling using HttpServletResponse.sendError()
+### 🔐 Otentikasi & Manajemen Sesi
+- Sistem login aman menggunakan form HTML dengan metode POST
+- Otentikasi berbasis sesi menggunakan HttpSession API
+- Konfigurasi batas waktu sesi (30 menit)
+- Rute yang dilindungi dengan filter otentikasi
+- Fungsi logout
 
-### 📊 Reporting
-- Generate PDF reports using JasperReports
-- Professional report layout with headers and footers
-- Automatic calculation of total inventory value
-- Export to PDF format
+### 📦 Manajemen Inventaris (Operasi CRUD)
+- **Buat (Create)**: Tambah barang inventaris baru dengan validasi
+- **Baca (Read)**: Lihat semua barang dalam tabel responsif
+- **Perbarui (Update)**: Edit detail barang yang ada
+- **Hapus (Delete)**: Hapus barang dengan konfirmasi
+- Validasi input untuk semua bidang
+- Penanganan kesalahan menggunakan HttpServletResponse.sendError()
 
-### 🎨 Modern User Interface
-- Responsive design using Bootstrap 5
-- Clean and intuitive navigation
-- Dashboard with statistics
-- Low stock alerts
-- Modern card-based UI
+### 📊 Pelaporan
+- Hasilkan laporan PDF menggunakan JasperReports
+- Tata letak laporan profesional dengan header dan footer
+- Perhitungan otomatis total nilai inventaris
+- Ekspor ke format PDF
 
-## Technology Stack
+### 🎨 Antarmuka Pengguna Modern
+- Desain responsif menggunakan Bootstrap 5
+- Navigasi yang bersih dan intuitif
+- Dashboard dengan statistik
+- Peringatan stok rendah
+- UI berbasis kartu modern
+
+## Tumpukan Teknologi
 
 - **Backend**: Java Servlets (Jakarta EE 11)
-- **Frontend**: JSP with JSTL and Expression Language (EL)
-- **Database**: MySQL 8.x with JDBC
-- **Reporting**: JasperReports 6.21.0
-- **Build Tool**: Maven
-- **Server**: Apache Tomcat 10.x or newer
-- **UI Framework**: Bootstrap 5.3.0
+- **Frontend**: JSP dengan JSTL dan Expression Language (EL)
+- **Database**: MySQL 8.x dengan JDBC
+- **Pelaporan**: JasperReports 6.21.0
+- **Alat Build**: Maven
+- **Server**: Apache Tomcat 10.x atau yang lebih baru
+- **Kerangka UI**: Bootstrap 5.3.0
 
-## Prerequisites
+## Prasyarat
 
-- JDK 17 or higher
-- Apache Tomcat 10.x or newer
+- JDK 17 atau lebih tinggi
+- Apache Tomcat 10.x atau yang lebih baru
 - MySQL 8.x
 - Maven 3.6+
 
-## Installation & Setup
+## Instalasi & Pengaturan
 
-### 1. Database Setup
+### 1. Pengaturan Database
 
 ```bash
-# Login to MySQL
+# Login ke MySQL
 mysql -u root -p
 
-# Create database and import schema
+# Buat database dan impor skema
 source database_schema.sql
 source sample_data.sql
 ```
 
-### 2. Configure Database Connection
+### 2. Konfigurasi Koneksi Database
 
 Edit `src/main/java/com/mycompany/project/inventory/util/DatabaseConnection.java`:
 
 ```java
 private static final String DB_URL = "jdbc:mysql://localhost:3306/inventory_db";
 private static final String DB_USER = "root";
-private static final String DB_PASSWORD = "your_password";
+private static final String DB_PASSWORD = "password_anda";
 ```
 
-### 3. Build the Project
+### 3. Build Proyek
 
 ```bash
 mvn clean package
 ```
 
-### 4. Deploy to Tomcat
+### 4. Deploy ke Tomcat
 
-1. Copy the generated WAR file from `target/project-inventory-1.0-SNAPSHOT.war`
-2. Place it in Tomcat's `webapps` directory
-3. Start Tomcat server
-4. Access the application at: `http://localhost:8080/project-inventory-1.0-SNAPSHOT/`
+1. Salin file WAR yang dihasilkan dari `target/project-inventory-1.0-SNAPSHOT.war`
+2. Letakkan di direktori `webapps` Tomcat
+3. Jalankan server Tomcat
+4. Akses aplikasi di: `http://localhost:8080/project-inventory-1.0-SNAPSHOT/`
 
-## Default Credentials
+## Kredensial Default
 
 - **Username**: admin
 - **Password**: admin123
 
-## Project Structure
+## Struktur Proyek
 
 ```
 project-inventory/
@@ -137,57 +141,57 @@ project-inventory/
 └── README.md
 ```
 
-## Usage
+## Penggunaan
 
 ### Login
-1. Navigate to the application URL
-2. Enter username and password
-3. Click "Login"
+1. Buka URL aplikasi
+2. Masukkan username dan password
+3. Klik "Login"
 
-### Manage Items
-1. Click "Items" in the navigation menu
-2. Use "Add New Item" to create items
-3. Click edit icon to modify items
-4. Click delete icon to remove items
+### Kelola Barang
+1. Klik "Items" di menu navigasi
+2. Gunakan "Add New Item" untuk membuat barang baru
+3. Klik ikon edit untuk mengubah barang
+4. Klik ikon hapus untuk menghapus barang
 
-### Generate Reports
-1. Click "Reports" in the navigation menu
-2. PDF will be automatically generated and downloaded
+### Hasilkan Laporan
+1. Klik "Reports" di menu navigasi
+2. PDF akan dibuat dan diunduh secara otomatis
 
-## MVC Architecture
+## Arsitektur MVC
 
-This application follows the MVC (Model-View-Controller) pattern:
+Aplikasi ini mengikuti pola arsitektur MVC (Model-View-Controller):
 
-- **Model**: `User.java`, `Item.java` - Represent business entities
-- **View**: JSP files - Present data to users
-- **Controller**: Servlet classes - Handle requests and coordinate between Model and View
-- **DAO**: Data Access Objects - Handle database operations
+- **Model**: `User.java`, `Item.java` - Mewakili entitas bisnis
+- **View**: File JSP - Menampilkan data kepada pengguna
+- **Controller**: Kelas Servlet - Menangani permintaan dan mengoordinasikan antara Model dan View
+- **DAO**: Data Access Objects - Menangani operasi database
 
-## Database Schema
+## Skema Database
 
-### Users Table
+### Tabel Users
 - `id`: Primary key
-- `username`: Unique username
-- `password`: User password (plain text for demo)
-- `full_name`: User's full name
-- `role`: User role (ADMIN/USER)
+- `username`: Username unik
+- `password`: Password pengguna (teks biasa untuk demo)
+- `full_name`: Nama lengkap pengguna
+- `role`: Peran pengguna (ADMIN/USER)
 - `created_at`: Timestamp
 
-### Items Table
+### Tabel Items
 - `id`: Primary key
-- `item_code`: Unique item code
-- `item_name`: Item name
-- `category`: Item category
-- `quantity`: Stock quantity
-- `unit_price`: Price per unit
-- `description`: Item description
-- `created_at`: Creation timestamp
-- `updated_at`: Last update timestamp
+- `item_code`: Kode barang unik
+- `item_name`: Nama barang
+- `category`: Kategori barang
+- `quantity`: Jumlah stok
+- `unit_price`: Harga per unit
+- `description`: Deskripsi barang
+- `created_at`: Timestamp pembuatan
+- `updated_at`: Timestamp pembaruan terakhir
 
-## License
+## Lisensi
 
-This project is created for educational purposes.
+Proyek ini dibuat untuk tujuan pendidikan.
 
-## Author
+## Penulis
 
-Created as a demonstration of Java Servlet MVC architecture with JDBC, JSP, and JasperReports.
+Dibuat sebagai demonstrasi arsitektur Java Servlet MVC dengan JDBC, JSP, dan JasperReports.
