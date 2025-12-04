@@ -1,0 +1,109 @@
+/* Custom Styles for Inventory Management System */
+
+:root {
+    --primary-color: #2c3e50; /* Midnight Blue */
+    --secondary-color: #34495e; /* Wet Asphalt */
+    --success-color: #27ae60; /* Nephritis */
+    --warning-color: #f39c12; /* Orange */
+    --danger-color: #c0392b; /* Pomegranate */
+    --dark-color: #2c3e50;
+    --light-color: #f8f9fa; /* Light Gray */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-color);
+    color: #333;
+}
+
+.navbar-dark {
+    background-color: var(--primary-color) !important;
+    background-image: none !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.card {
+    border: 1px solid rgba(0,0,0,0.125);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1) !important;
+    transform: none; /* Removed movement for more formal feel */
+}
+
+.btn {
+    transition: all 0.2s ease-in-out;
+    border-radius: 4px; /* Slightly sharper corners */
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    background-image: none;
+}
+
+.btn-primary:hover {
+    background-color: #1a252f;
+    border-color: #1a252f;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(102, 126, 234, 0.05);
+}
+
+.badge {
+    font-weight: 500;
+    padding: 0.35em 0.65em;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Animation for alerts */
+.alert {
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Form focus styles */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* Footer styles */
+footer {
+    border-top: 1px solid #e5e7eb;
+}
